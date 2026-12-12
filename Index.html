@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia dsr</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+  body{background:#000;color:#fff}
+  header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#000;border-bottom:1px solid #FFD700}
+  .logo{font-family:'Bebas Neue';font-size:38px;letter-spacing:2px;line-height:1;color:#fff}
+  .logo span{color:#FFD700}
+  nav a{color:#fff;text-decoration:none;margin-left:22px;font-weight:600;font-size:14px}
+  nav a:hover{color:#FFD700}
+
+  /* 3 TRACINHOS */
+  .menu-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px}
+  .menu-btn span{width:28px;height:3px;background:#FFD700;display:block;border-radius:2px}
+
+  .hero{height:100vh;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80') center/cover;display:flex;flex-direction:column;justify-content:center;padding:0 5%}
+  .hero small{color:#FFD700;letter-spacing:3px;font-weight:800}
+  .hero h1{font-family:'Bebas Neue';font-size:clamp(60px,10vw,120px);line-height:.9;margin:10px 0;color:#fff}
+  .hero p{max-width:520px;color:#fff;line-height:1.6}
+  .btn{display:inline-block;margin-top:24px;background:#FFD700;color:#000;padding:16px 28px;border-radius:100px;font-weight:800;text-decoration:none;width:fit-content}
+  .btn:hover{background:#fff}
+  section{padding:80px 5%}
+  h2{font-family:'Bebas Neue';font-size:52px;margin-bottom:8px}
+  h2 span{color:#FFD700}
+  .sub{margin-bottom:30px}
+  .secao-branca{background:#fff;color:#000}
+  .secao-branca .sub{color:#333}
+  .secao-branca h2{color:#000}
+  .secao-preta{background:#000;color:#fff}
+  .secao-preta .sub{color:#ccc}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#000;border:2px solid #FFD700;border-radius:20px;padding:24px;color:#fff}
+  .secao-branca .card{background:#fff;border:2px solid #000;color:#000}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:#999;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .secao-branca .card p{color:#555}
+  .price{font-size:28px;font-weight:800;color:#FFD700}
+  .secao-branca .price{color:#000;border-top:1px solid #FFD700;padding-top:10px}
+  .price small{font-size:14px;color:#fff}
+  .secao-branca .price small{color:#000}
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .gal img{width:100%;height:280px;object-fit:cover;border-radius:16px;border:2px solid #FFD700}
+  .box{background:#FFD700;color:#000;border-radius:24px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  .box h2{color:#000}
+  .box .btn{background:#000;color:#fff}
+  .box .btn:hover{background:#fff;color:#000}
+  input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #000;background:#fff;color:#000;margin-bottom:12px;outline:none}
+  .form{max-width:520px;background:#fff;padding:24px;border-radius:20px;border:2px solid #000;color:#000}
+  footer{padding:30px 5%;text-align:center;color:#fff;border-top:1px solid #FFD700;font-size:14px;background:#000}
+
+  /* HORARIOS */
+  .horarios-box{background:#fff;border:2px solid #000;border-radius:20px;padding:26px;max-width:650px;color:#000}
+  .horarios-titulo{font-family:'Bebas Neue';font-size:42px;margin-bottom:16px;color:#000}
+  .linha-agendar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .label-agendar{font-weight:800;font-size:18px;color:#000}
+  .hora-btn{background:#000;color:#fff;border:2px solid #000;padding:14px 22px;border-radius:100px;font-weight:800;font-size:16px;cursor:pointer}
+  .hora-btn:hover{border-color:#FFD700;color:#FFD700}
+  .hora-btn.ativo{background:#FFD700;color:#000;border-color:#FFD700}
+  #confirmacao{display:none;margin-top:20px;background:#000;border:2px solid #FFD700;border-radius:16px;padding:18px;text-align:center}
+  #confirmacao p{font-weight:800;font-size:18px;margin-bottom:14px;color:#fff}
+  .btn-sim{background:#FFD700;color:#000;border:none;padding:12px 32px;border-radius:100px;font-weight:800;cursor:pointer;font-size:16px}
+  .btn-nao{background:#fff;color:#000;border:none;padding:12px 32px;border-radius:100px;font-weight:800;cursor:pointer;font-size:16px;margin-left:10px}
+  #msg-horario{margin-top:16px;font-weight:800;font-size:17px;min-height:24px;text-align:center;color:#000}
+  #msg-horario.salvo{color:#B89600}
+
+  /* TELA DE ENTRADA - NOME E NUMERO */
+  #tela-login{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;padding:20px}
+  .login-card{background:#fff;color:#000;width:100%;max-width:380px;border-radius:24px;padding:28px;text-align:center;border:3px solid #FFD700}
+  .login-card h1{font-family:'Bebas Neue';font-size:48px;line-height:1}
+  .login-card h1 span{color:#FFD700}
+  .login-card p{color:#555;font-size:14px;margin:10px 0 20px}
+  .login-card input{border:2px solid #000}
+  .login-card .btn{width:100%;text-align:center;border:none;cursor:pointer}
+  #nome-cliente{margin-top:0;color:#FFD700;font-weight:800}
+
+  /* POPUP AINDA EM DESENVOLVIMENTO */
+  #popup-dev{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px}
+  .popup-box{background:#fff;color:#000;border:3px solid #FFD700;border-radius:20px;padding:28px;text-align:center;max-width:320px;width:100%}
+  .popup-box h3{font-size:24px;margin-bottom:10px}
+  .popup-box p{color:#555;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<!-- TELA ANTES DE ENTRAR -->
+<div id="tela-login">
+  <div class="login-card">
+    <h1>Barbearia <span>dsr</span></h1>
+    <p>Antes de entrar, deixa seu nome e seu número pro barbeiro saber quem é você.</p>
+    <input id="input-nome" placeholder="Seu nome">
+    <input id="input-numero" placeholder="Seu número (WhatsApp)" type="tel">
+    <button class="btn" onclick="entrarSite()">ENTRAR NO SITE</button>
+    <p style="font-size:12px;margin-bottom:0">Seus dados ficam salvos só nesse celular.</p>
+  </div>
+</div>
+
+<!-- POPUP MENU -->
+<div id="popup-dev">
+  <div class="popup-box">
+    <h3>⚠️ Ainda em desenvolvimento</h3>
+    <p>Esse menu ainda está sendo feito. Volta já já!</p>
+    <button class="btn-sim" onclick="fecharPopup()">Fechar</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">Barbearia <span>dsr</span></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span id="nome-cliente"></span>
+    <!-- 3 TRACINHOS -->
+    <button class="menu-btn" onclick="abrirMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <small>SALVADOR • BAHIA</small>
+  <h1>ESTILO<br>É ATITUDE.</h1>
+  <p id="boas-vindas">Corte na régua, barba alinhada e atendimento de verdade. Aqui você não é só mais um cliente, você é da casa.</p>
+  <a class="btn" href="#horarios">AGENDAR AGORA →</a>
+  <p style="margin-top:16px;font-size:13px;color:#fff">⭐ 4.9 • +2.000 cortes • Seg a Sáb • 09h às 20h</p>
+</div>
+
+<section id="servicos" class="secao-branca">
+  <h2>SERVIÇOS <span>& PREÇOS</span></h2>
+  <p class="sub">Preço justo, sem enrolação. Escolha e agenda na hora.</p>
+  <div class="grid">
+    <div class="card"><h3>✂️ Corte Degradê</h3><p>Degradê navalhado, tesoura, finalização e lavagem.</p><div class="price">R$ 40 <small>/ 40 min</small></div></div>
+    <div class="card"><h3>🧔 Barba Completa</h3><p>Toalha quente, navalha, óleo e finalização.</p><div class="price">R$ 30 <small>/ 30 min</small></div></div>
+    <div class="card"><h3>🔥 Combo Corte + Barba</h3><p>O combo mais pedido da casa. Sai renovado.</p><div class="price">R$ 60 <small>/ 1h</small></div></div>
+    <div class="card"><h3>🎨 Pigmentação</h3><p>Correção de falhas e acabamento perfeito.</p><div class="price">R$ 25 <small>/ 20 min</small></div></div>
+    <div class="card"><h3>👦 Corte Kids</h3><p>Especial pros pequenos, com paciência.</p><div class="price">R$ 35 <small>/ 30 min</small></div></div>
+    <div class="card"><h3>💈 VIP Mensal</h3><p>Cortes ilimitados + barba 2x no mês.</p><div class="price">R$ 149 <small>/ mês</small></div></div>
+  </div>
+</section>
+
+<section id="horarios" class="secao-preta">
+  <div class="horarios-box">
+    <div class="horarios-titulo">Horários</div>
+    <div class="linha-agendar">
+      <span class="label-agendar">Agendar:</span>
+      <button class="hora-btn" onclick="escolherHorario(this,'11:00')">11:00</button>
+      <button class="hora-btn" onclick="escolherHorario(this,'12:00')">12:00</button>
+      <button class="hora-btn" onclick="escolherHorario(this,'14:00')">14:00</button>
+    </div>
+    <div id="confirmacao">
+      <p>Confirmar horário? <span id="horario-selecionado" style="color:#FFD700"></span></p>
+      <button class="btn-sim" onclick="confirmarSim()">Sim</button>
+      <button class="btn-nao" onclick="confirmarNao()">Não</button>
+    </div>
+    <div id="msg-horario">Clique em um horário para agendar</div>
+  </div>
+</section>
+
+<section id="galeria" class="secao-branca">
+  <h2>GALERIA</h2>
+  <p class="sub">Um pouco do nosso trampo.</p>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=800&q=80">
+  </div>
+</section>
+
+<section id="agendar" class="secao-preta">
+  <h2>AGENDA <span>SEU HORÁRIO</span></h2>
+  <p class="sub">Preenche e cai direto no WhatsApp da barbearia.</p>
+  <div class="form">
+    <input id="nome" placeholder="Seu nome">
+    <select id="servico">
+      <option>Corte Degradê - R$40</option>
+      <option>Barba Completa - R$30</option>
+      <option>Combo Corte + Barba - R$60</option>
+      <option>Pigmentação - R$25</option>
+      <option>VIP Mensal - R$149</option>
+    </select>
+    <input id="data" type="date">
+    <input id="hora" type="time">
+    <button class="btn" style="width:100%;text-align:center;border:none;cursor:pointer" onclick="agendar()">AGENDAR NO WHATSAPP</button>
+  </div>
+</section>
+
+<section class="secao-branca">
+  <div class="box">
+    <div><h2>QUER FICAR NA RÉGUA HOJE?</h2><p>Tem horário livre hoje ainda. Corre que lota!</p></div>
+    <a class="btn" href="https://wa.me/5571999999999?text=Quero%20agendar%20um%20corte">CHAMAR NO WHATSAPP</a>
+  </div>
+</section>
+
+<footer>
+  Barbearia dsr • Salvador - BA • Seg a Sáb 09h às 20h<br>
+  Instagram: @dsr000001 • WhatsApp: (71) 99999-9999
+</footer>
+
+<script>
+let horarioEscolhido = '';
+let botaoAtual = null;
+let nomeSalvo = '';
+let numeroSalvo = '';
+
+function entrarSite(){
+  let nome = document.getElementById('input-nome').value.trim();
+  let numero = document.getElementById('input-numero').value.trim();
+  if(!nome || !numero){
+    alert('Coloca seu nome e seu número pra entrar');
+    return;
+  }
+  nomeSalvo = nome;
+  numeroSalvo = numero;
+  localStorage.setItem('dsr_nome', nome);
+  localStorage.setItem('dsr_numero', numero);
+  document.getElementById('tela-login').style.display = 'none';
+  document.getElementById('nome-cliente').innerText = 'Olá, ' + nome;
+  document.getElementById('boas-vindas').innerText = 'Fala ' + nome + '! Corte na régua, barba alinhada e atendimento de verdade. Aqui você não é só mais um cliente, você é da casa.';
+  document.getElementById('nome').value = nome;
+}
+
+// Se já entrou antes, não pede de novo
+window.onload = function(){
+  let n = localStorage.getItem('dsr_nome');
+  let t = localStorage.getItem('dsr_numero');
+  if(n && t){
+    document.getElementById('input-nome').value = n;
+    document.getElementById('input-numero').value = t;
+    entrarSite();
+  }
+}
+
+function abrirMenu(){
+  document.getElementById('popup-dev').style.display = 'flex';
+}
+function fecharPopup(){
+  document.getElementById('popup-dev').style.display = 'none';
+}
+
+function escolherHorario(botao, hora){
+  document.querySelectorAll('.hora-btn').forEach(b=>b.classList.remove('ativo'));
+  botao.classList.add('ativo');
+  botaoAtual = botao;
+  horarioEscolhido = hora;
+  document.getElementById('horario-selecionado').innerText = hora;
+  document.getElementById('confirmacao').style.display = 'block';
+  document.getElementById('msg-horario').innerText = '';
+  document.getElementById('msg-horario').classList.remove('salvo');
+  document.getElementById('hora').value = hora;
+}
+function confirmarSim(){
+  document.getElementById('confirmacao').style.display = 'none';
+  let msg = document.getElementById('msg-horario');
+  msg.innerText = 'Horario salvo ✅ - ' + horarioEscolhido + ' | ' + nomeSalvo + ' - ' + numeroSalvo;
+  msg.classList.add('salvo');
+}
+function confirmarNao(){
+  document.getElementById('confirmacao').style.display = 'none';
+  if(botaoAtual) botaoAtual.classList.remove('ativo');
+  horarioEscolhido = '';
+  document.getElementById('msg-horario').innerText = 'Escolha outro horário';
+  document.getElementById('msg-horario').classList.remove('salvo');
+}
+function agendar(){
+  let nome=document.getElementById('nome').value || nomeSalvo || 'Cliente';
+  let servico=document.getElementById('servico').value;
+  let data=document.getElementById('data').value;
+  let hora=document.getElementById('hora').value || horarioEscolhido;
+  let msg=`Fala DSR! Sou ${nome} (${numeroSalvo}), quero agendar: ${servico} no dia ${data} às ${hora}`;
+  window.open('https://wa.me/5571999999999?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
